@@ -1,0 +1,80 @@
+[ Rizin notes ]
+
+Tip:
+Rizin is the backend engine for Cutter and Rizin is a fork of radare2.
+Therefore, many radare2 commands also works in rizin.
+
+So, if you wanted to get the value stored at:
+
+byte [rbp - 0x1d]
+ 
+	
+
+Open a Rizin Console and type this:
+
+	px 1 @rbp-0x1d
+	
+explanation:
+
+    print hex 1 byte at rbp minus 0x1d:
+
+where:
+	
+	p = print, x = hex
+
+ref:
+https://reverseengineering.stackexchange.com/questions/21097/how-to-examine-edit-stack-memory-contents-using-radare2-in-debug-mode
+
+To de-reference a pointer where the pointer is an address to a string:
+
+	qword [rax + 0x8]
+
+where rax + 0x8  stores an address (aka a pointer) to a string,
+
+do:
+ 
+	pxr 8 @rax+8
+	
+where:
+
+	p = print, x = hex, r = de-reference
+    
+explanation:
+
+	[rax + 0x8] becomes [0x00007ffe7f065f8]
+	
+	then, you need to de-reference 0x00007ffe7f065f8, because it is a ptr to a string
+	
+Note:
+
+2 bytes = word
+4 bytes = dword
+8 bytes = qword
+
+ref:
+https://reverseengineering.stackexchange.com/questions/11768/how-to-print-from-pointers-in-radare2-in-debug-session
+
+"Check out the afa command (a for analysis, f for function, and the latest a for arguments), 
+you should find the value of the args.
+
+You can then use pxr (p as in print, x and in hexdump, r as in reference): 
+pxr 1 @ ebp+0x8, 1 to get the first reference."
+
+
+
+[ How to use the rax2 command to convert hex to ascii: ]
+
+if you are using remnux, you can convert hex to ascii as follows.
+
+open a terminal and type:
+
+	rax2 -s 2d
+	
+where 2d is the hex code
+
+If rax2 command is not found, you can install it as follows:
+
+	apt-get install radare2
+
+Note that rax2 command comes from radare2
+

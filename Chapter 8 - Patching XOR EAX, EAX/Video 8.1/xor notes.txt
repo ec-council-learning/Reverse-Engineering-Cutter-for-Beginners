@@ -1,0 +1,11 @@
+
+xor  eax, eax  (2 bytes)
+
+exclusive or
+
+10001111
+10001111
+--------
+00000000
+
+call strcmp  (5 bytes)

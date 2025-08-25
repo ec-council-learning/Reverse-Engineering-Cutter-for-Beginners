@@ -1,0 +1,12 @@
+[ download remnux ova for virtualbox ]
+https://remnux.org/#distro
+
+[ download cutter ]
+https://cutter.re/
+
+[ installing cutter ]
+https://cutter.re/docs/
+
+[ login and password for remnux ]
+username: remnux
+passwd: malware
